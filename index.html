@@ -1,1 +1,165 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andi Muhammad Alim Al Muhaimin As — Electrical &amp; Automation Engineer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .blueprint-bg {
+      background-image:
+        linear-gradient(to right, rgba(14, 165, 233, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    html.dark .blueprint-bg {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-sky-500/20">
 
+  <!-- Toast Notification -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 text-sm font-medium shadow-xl border border-slate-700/80">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-msg">Tersalin ke clipboard</span>
+  </div>
+
+  <!-- Floating Pill Navbar -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-50/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 font-bold tracking-tight text-slate-900 dark:text-white shrink-0">
+        <span class="w-8 h-8 rounded-xl bg-slate-900 dark:bg-sky-500 flex items-center justify-center text-white text-xs font-extrabold tracking-wider shadow-sm">AA</span>
+        <span class="text-sm font-bold tracking-tight">Andi Alim As</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-full px-2 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 shadow-sm">
+        <a href="#keahlian-inti" data-i18n="nav_competencies" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Kompetensi</a>
+        <a href="#pengalaman" data-i18n="nav_experience" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Pengalaman</a>
+        <a href="#riset-paten" data-i18n="nav_works" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Karya &amp; Paten</a>
+        <a href="#pendidikan" data-i18n="nav_education" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Pendidikan</a>
+        <a href="#keterampilan" data-i18n="nav_skills" class="px-3 py-1.5 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition-colors">Keahlian</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <!-- Language Toggle -->
+        <div class="inline-flex items-center rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-0.5 text-[11px] font-bold" role="group" aria-label="Pilih bahasa">
+          <button id="lang-id" type="button" class="px-2 py-1 rounded-lg bg-slate-900 dark:bg-sky-600 text-white transition-colors">ID</button>
+          <button id="lang-en" type="button" class="px-2 py-1 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">EN</button>
+        </div>
+
+        <button id="theme-toggle" type="button" aria-label="Ubah tema terang atau gelap" class="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+        <a href="#kontak" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-500 text-white text-xs font-semibold transition-colors shadow-sm">
+          <span data-i18n="nav_contact">Hubungi Saya</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" aria-label="Buka menu navigasi" class="md:hidden p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1">
+      <a href="#keahlian-inti" data-i18n="nav_competencies" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Kompetensi</a>
+      <a href="#pengalaman" data-i18n="nav_experience" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Pengalaman Kerja</a>
+      <a href="#riset-paten" data-i18n="nav_works" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Karya, Riset &amp; Paten</a>
+      <a href="#pendidikan" data-i18n="nav_education" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Pendidikan &amp; Organisasi</a>
+      <a href="#keterampilan" data-i18n="nav_skills" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-900">Keahlian</a>
+      <a href="#kontak" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm font-semibold text-sky-600 dark:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-900">Kontak</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Asymmetric Editorial Hero -->
+    <section class="relative overflow-hidden blueprint-bg border-b border-slate-200 dark:border-slate-800/80">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/80">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span data-i18n="hero_status">Terbuka untuk Peluang Kerja</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
+                <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                <span>BNSP Certified</span>
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <p class="text-sm font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">
+                Electrical, Automation &amp; Instrumentation Engineer
+              </p>
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                Andi Muhammad Alim Al Muhaimin As
+              </h1>
+              <p id="hero-bio" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                Lulusan Sarjana Terapan (D4) Teknik Listrik <strong class="text-slate-900 dark:text-white font-semibold">PNUP</strong> (IPK 3.82) yang memadukan eksekusi teknis lapangan—mulai dari industri baja berat hingga proyek EPC otomatisasi lingkungan—dengan perancangan sistem kendali, dokumentasi CRS, serta riset IoT &amp; AI terpublikasi.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="mailto:andialimalmuhaimin10@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold shadow-sm transition-colors">
+                <i data-lucide="mail" class="w-4 h-4"></i>
+                <span data-i18n="btn_email">Hubungi via Email</span>
+              </a>
+              <button id="copy-email-hero" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold shadow-sm transition-colors">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span data-i18n="btn_copy">Salin Email</span>
+              </button>
+              <a href="https://www.linkedin.com/in/andi-muhammad-alim-al-muhaimin-as-900932317" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-sm font-semibold shadow-sm transition-colors">
+                <i data-lucide="linkedin" class="w-4 h-4 text-sky-600 dark:text-sky-400"></i>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+
+            <!-- Key Metrics Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+              <div class="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 shadow-sm">
+                <div data-i18n="stat_gpa_label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">IPK D4 PNUP</div>
+                <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">3.82<span class="text-xs font-medium text-slate-400"> / 4.00</span></div>
+              </div>
+              <div class="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 shadow-sm">
+                <div data-i18n="stat_ind_label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Industri</div>
+                <div class="text-xl font-extrabold text-slate-900 dark:text-white mt-0.5">4 <span data-i18n="stat_ind_unit" class="text-xs font-medium text-slate-400">Perusahaan</span></div>
+              </div>
+              <div class="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 shadow-sm">
+                <div data-i18n="stat_pub_label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Publikasi &amp; Paten</div>
+                <div class="text-xl font-extrabold text-sky-600 dark:text-sky-400 mt-0.5">DJKI &amp; PNUP</div>
+              </div>
+              <div class="rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 p-3.5 shadow-sm">
+                <div data-i18n="stat_cert_label" class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sertifikasi</div>
+                <div class="text-xl font-extrabold text-amber-500 mt-0.5">BNSP <span class="text-xs font-medium text-slate-400">2028</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Crisp Portrait Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="relative w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 p-3 border border-slate-200 dark:border-slate-800 shadow-xl">
+              <div class="relative aspect-[3/4] rounded-2xl overflow-hidden bg-sky-500">
+                <img src="data:image/png;base64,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
